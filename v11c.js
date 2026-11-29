@@ -268,6 +268,7 @@ renderRank=function(){const w=weekIdx();let list=null,rank=0,total=0,note="",las
   if(ONLINE){if(RK&&RK.week===w){list=RK.top;rank=RK.rank;total=RK.total;last=RK.last;lastMe=RK.lastMe;lastTop=RK.lastTop}else if(now()-rkAt>3000)fetchRank()}
   else{const d=(now()-(WEEK0+w*WEEK_MS))/864e5,me={n:state.farm+" (você)",s:weekly(),me:1},all=[me,...RIV.map((n,i)=>({n,s:Math.round((200+i*i*70+rnd(i+3)*500)*(d+.2))}))].sort((a,b)=>b.s-a.s);
     list=all.map((x,i)=>({...x,rank:i+1}));rank=list.find(x=>x.me).rank;total=list.length;note=`<div class="evban">Modo offline: rivais simulados e sem troféus. Conecte ao servidor online para disputar com pessoas reais.</div>`}
+  if(list)list=list.filter(x=>x.me||x.s>0);
   const wk=weekly(),end=WEEK0+(w+1)*WEEK_MS;
   $("#rankv").innerHTML=`<div class="weekbar"><div class="wkt">🥇 Ranking da semana ${w+1} <small>${wkRange(w)}</small></div><div class="bar big"><i id="wkBar"></i></div><div class="time" id="wkTime"></div><small class="dsc sm">até o ranking reiniciar</small></div>${note}
    <div class="rkme"><div><span>Sua posição</span><b>${list?rank+"º":"—"}</b></div><div><span>Seus pontos</span><b>🪙 ${fmt(wk)}</b></div><div><span>Jogadores</span><b>${total||"—"}</b></div></div>
