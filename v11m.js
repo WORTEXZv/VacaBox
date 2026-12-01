@@ -18,5 +18,17 @@ document.getElementById("msheet").addEventListener("click",e=>{if(e.target.id===
 VB.afterRender.push(paint);
 const _sp=showPage;showPage=function(p){document.getElementById("msheet").classList.remove("open");const r=_sp(p);window.scrollTo(0,0);paint();return r};
 MQ.addEventListener&&MQ.addEventListener("change",paint);
+
+/* ---------- Fazenda no celular: sala de ordenha grande e recolhível ---------- */
+const _ph=parlorHTML;
+parlorHTML=function(){return _ph().replace('<div id="parlor" class="parlor">','<div id="parlor" class="parlor'+(localStorage.getItem("vb_pmin")==="1"?" min":"")+'"><div class="ptit" data-x="pmin"><b>🥛 Sala de ordenha</b><em id="roomCnt"></em><i>▾</i></div>')};
+function roomCnt(){const e=document.getElementById("roomCnt");if(e)e.textContent=`${RM.filter(Boolean).length}/${rooms()} ocupadas`}
+const _pr=paintRooms;paintRooms=function(){const r=_pr.apply(this,arguments);roomCnt();return r};
+VB.act.pmin=()=>{const p=document.getElementById("parlor");if(!p)return;const m=p.classList.toggle("min");try{localStorage.setItem("vb_pmin",m?"1":"0")}catch(e){}document.body.classList.toggle("pmin",m)};
+/* no celular o arrastar atrapalha a rolagem: usa-se o botão Ordenhar */
+function mobFarm(){document.body.classList.toggle("onfarm",page==="farm");const p=document.getElementById("parlor");document.body.classList.toggle("pmin",!!(p&&p.classList.contains("min")));
+  if(!MQ.matches||page!=="farm")return;document.querySelectorAll("#farm .cow-art[data-drag]").forEach(e=>{e.removeAttribute("data-drag");e.removeAttribute("title");e.style.touchAction="auto"});roomCnt()}
+VB.afterRender.push(mobFarm);
+document.addEventListener("pointercancel",()=>{try{if(drag){clearInterval(drag.t);drag.g.remove();drag=null}}catch(e){}});
 paint();
 })();
