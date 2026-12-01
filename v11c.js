@@ -164,6 +164,7 @@ function optHTML(){const o=X().opts,lt=VB.lite(),np="Notification"in window?Noti
   return `<div class="panel"><h3>🔊 Som</h3><button class="${o.snd?"primary":"secondary"}" data-x="opt" data-k="snd">${o.snd?"Ligado":"Desligado"}</button></div>
   <div class="panel"><h3>🌗 Tema</h3><button class="${o.theme==="dark"?"primary":"secondary"}" data-x="opt" data-k="theme" data-v="dark">🌙 Escuro</button> <button class="${o.theme==="light"?"primary":"secondary"}" data-x="opt" data-k="theme" data-v="light">☀️ Claro</button></div>
   <div class="panel"><h3>🔠 Tamanho da interface</h3>${[[.9,"Pequeno"],[1,"Normal"],[1.12,"Grande"],[1.25,"Enorme"]].map(([v,l])=>`<button class="${o.fs===v?"primary":"secondary"}" data-x="opt" data-k="fs" data-v="${v}">${l}</button>`).join(" ")}</div>
+  ${VB.isPhone&&VB.isPhone()?`<div class="panel"><h3>📱 Tamanho da tela (celular)</h3><p class="dsc">Diminui tudo para caber mais coisas na tela. Se quiser letras maiores, escolha Grande ou Padrão.</p>${[[.72,"Compacto"],[.82,"Médio"],[.92,"Grande"],[1,"Padrão"]].map(([v,l])=>`<button class="${Math.abs(VB.vs()-v)<.01?"primary":"secondary"}" data-x="vs" data-v="${v}">${l}</button>`).join(" ")}</div>`:""}
   <div class="panel"><h3>⚡ Modo desempenho</h3><p class="dsc">Reduz animações e efeitos para o jogo rodar mais leve no celular. Agora: <b>${lt?"ligado":"desligado"}</b>.</p>${[[-1,"Automático"],[1,"Ligado"],[0,"Desligado"]].map(([v,l])=>`<button class="${o.lite===v?"primary":"secondary"}" data-x="lite" data-v="${v}">${l}</button>`).join(" ")}</div>
   <div class="panel"><h3>🔔 Avisos importantes</h3><p class="dsc">Avisamos só do que importa: bônus diário, eventos novos, prêmios prontos e ranking. ${np==="denied"?"<b>O navegador bloqueou as notificações. Libere nas configurações do site.</b>":""}</p><button class="${o.notif?"primary":"secondary"}" data-x="notif">${o.notif?"✅ Ligados":"Ligar avisos"}</button></div>`}
 function renderPF(){const el=$("#pfBody");if(!el)return;
@@ -299,7 +300,7 @@ let npAsked=false;VB.tickers.push(()=>{if(npAsked||$("#boot")||!("Notification"i
   const touch=matchMedia("(pointer:coarse)").matches||innerWidth<820;if(touch&&!seen&&Notification.permission==="default"&&st("earned")>0)setTimeout(()=>$("#npm").classList.remove("hidden"),6000)});
 
 /* ===================== NOVIDADES v11 ===================== */
-const N11=["🎨 <b>Perfil renovado:</b> categorias fáceis de achar (foto, moldura, banner, cor, animação, título, status, efeitos…), botão 🎲 surpresa, nível do Fazendeiro e troca do nome da fazenda ali mesmo.",
+const N11=["📱 <b>v11.5 · Celular:</b> a tela agora vem 18% menor para caber tudo (ajuste em Perfil → Config → Tamanho da tela), Fazenda reorganizada e sala de ordenha grande e recolhível.","🎨 <b>Perfil renovado:</b> categorias fáceis de achar (foto, moldura, banner, cor, animação, título, status, efeitos…), botão 🎲 surpresa, nível do Fazendeiro e troca do nome da fazenda ali mesmo.",
 "🤝 <b>Social:</b> código de amigo com 6 números, <b>Trocas</b> agora dentro do perfil e cooperativas com código e convites para amigos.",
 "🎟️ <b>Passe:</b> 90 níveis, 14 dias, trilha na horizontal, nome Passe Básico e XP só das missões diárias e semanais do próprio passe.",
 "🧪 <b>Loja:</b> poções de XP, leite, sorte, ouro, tempo, vacina e mais.",
@@ -307,7 +308,7 @@ const N11=["🎨 <b>Perfil renovado:</b> categorias fáceis de achar (foto, mold
 "🏡 <b>Fazenda:</b> clima com previsão, objetos arrastáveis, mais de 60 decorações (inclusive de eventos), veterinário com doenças e vacinas, vacas de eventos com acessórios temáticos e modo desempenho para celular.",
 "🎯 <b>Missões</b> ganhou página própria, o <b>Bônus</b> aparece ao abrir o jogo no dia, e Exposição, Chefe, Ranking e Troféus foram refeitos.",
 "🔔 Avisos à direita com botão ✕ e notificações só do que importa."];
-window.showNews=function(){$("#newsTitle").textContent="🎉 Novidades da versão 11";$("#newsList").innerHTML=N11.map(x=>`<li>${x}</li>`).join("");$("#news").classList.remove("hidden")};
-window.closeNews=function(){$("#news").classList.add("hidden");try{localStorage.setItem("vb_news",NEWS_V);localStorage.setItem("vb_news10","1");localStorage.setItem("vb_news11","1")}catch(e){}};
-try{if(localStorage.getItem("vb_news11")!=="1"&&state.seen.length>0)setTimeout(showNews,1500)}catch(e){}
+window.showNews=function(){$("#newsTitle").textContent="🎉 Novidades da versão 11.5";$("#newsList").innerHTML=N11.map(x=>`<li>${x}</li>`).join("");$("#news").classList.remove("hidden")};
+window.closeNews=function(){$("#news").classList.add("hidden");try{localStorage.setItem("vb_news",NEWS_V);localStorage.setItem("vb_news10","1");localStorage.setItem("vb_news11","1");localStorage.setItem("vb_news115","1")}catch(e){}};
+try{if(localStorage.getItem("vb_news115")!=="1"&&state.seen.length>0)setTimeout(showNews,1500)}catch(e){}
 })();

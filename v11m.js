@@ -30,5 +30,12 @@ function mobFarm(){document.body.classList.toggle("onfarm",page==="farm");const 
   if(!MQ.matches||page!=="farm")return;document.querySelectorAll("#farm .cow-art[data-drag]").forEach(e=>{e.removeAttribute("data-drag");e.removeAttribute("title");e.style.touchAction="auto"});roomCnt()}
 VB.afterRender.push(mobFarm);
 document.addEventListener("pointercancel",()=>{try{if(drag){clearInterval(drag.t);drag.g.remove();drag=null}}catch(e){}});
+
+/* ---------- escala da tela no celular (v11.5) ---------- */
+VB.isPhone=()=>Math.min(screen.width,screen.height)<=600||(screen.width<=900&&matchMedia("(pointer:coarse)").matches);
+VB.vs=()=>{const v=parseFloat(localStorage.getItem("vb_vs")||".82");return v>0&&v<=1.05?v:.82};
+VB.applyVS=()=>{if(!VB.isPhone())return;const w=Math.round(screen.width/VB.vs()),m=document.getElementById("vpm");if(m)m.setAttribute("content",`width=${w}, viewport-fit=cover, user-scalable=no`)};
+VB.act.vs=b=>{try{localStorage.setItem("vb_vs",b.dataset.v)}catch(e){}VB.applyVS();setTimeout(()=>{VB.renderPF&&VB.renderPF();paint()},350)};
+addEventListener("orientationchange",()=>setTimeout(VB.applyVS,250));
 paint();
 })();

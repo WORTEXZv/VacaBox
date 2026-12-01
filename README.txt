@@ -1,4 +1,4 @@
-VACABOX v11
+VACABOX v11.5
 ============
 Jogar offline / só no celular: hospede a pasta em qualquer site estático (sem contas; ranking e leilão simulados).
 Jogar com pessoas reais, contas e ranking semanal: veja COMO-HOSPEDAR.txt.
@@ -22,3 +22,7 @@ NOVIDADES DA V11 (arquivos novos: v11.js, v11b.js, v11c.js)
 - O servidor (server.js) ganhou: codigo de amigo, codigos e convites de cooperativa, ranking com resultado da semana passada
   e top de contribuintes do chefe. Rode 'node server.js' de novo apos atualizar.
 - Modo desempenho: automatico no celular (Perfil > Config > Modo desempenho).
+
+V11.5 (celular)
+- A tela do celular agora e desenhada 18% menor para caber mais coisas (Perfil > Config > Tamanho da tela: Compacto, Medio, Grande, Padrao).
+- Fazenda reorganizada para telas pequenas e sala de ordenha grande e recolhivel.

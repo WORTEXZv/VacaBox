@@ -2,7 +2,13 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" id="vpm" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* VacaBox v11.5 · escala da tela no celular: deixa tudo menor e visível (padrão 82%) */
+(function(){try{var d=Math.min(screen.width,screen.height)<=600||(screen.width<=900&&matchMedia("(pointer:coarse)").matches);
+  if(!d)return;var s=parseFloat(localStorage.getItem("vb_vs")||"0.82");if(!(s>0&&s<=1.05))s=.82;
+  var w=Math.round(screen.width/s);document.getElementById("vpm").setAttribute("content","width="+w+", viewport-fit=cover, user-scalable=no")}catch(e){}})();
+</script>
   <title>🐄 VacaBox</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#e2b63f">
