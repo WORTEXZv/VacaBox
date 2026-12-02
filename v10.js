@@ -124,7 +124,7 @@ render=function(){initX();_render();paintTop();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b||b.disabled)return;const f=VB.act[b.dataset.x];if(f){e.preventDefault();f(b,e)}});
 
 /* ---------- caixas Ultimate ---------- */
-const ULTB=[[1,30,"🔮"],[5,80,"🌠"],[10,170,"🪐"],[15,350,"🌀"],[20,700,"☄️"],[25,1400,"🌌"],[30,2800,"👑"]].map(([rb,price,e],k)=>({k,rb,price,e,n:"Caixa Ultimate "+["I","II","III","IV","V","VI","VII"][k]}));
+const ULTB=[[5,30,"🔮"],[10,80,"🌠"],[15,170,"🪐"],[20,350,"🌀"],[25,700,"☄️"],[30,1400,"🌌"],[35,2800,"👑"]].map(([rb,price,e],k)=>({k,rb,price,e,n:"Caixa Ultimate "+["I","II","III","IV","V","VI","VII"][k]}));
 VB.ULTB=ULTB;
 /* chances: quanto melhor a caixa, mais difícil é tirar as vacas mais altas dela */
 const TOPS=[3,2,1.6,1.2,.9,.6,0],MAINS=[70,60,52,45,38,32,26];
@@ -168,7 +168,7 @@ function renderEtapas(){const x=initX(),el=$("#etapasv");
   const tabs=[["box","📦 Caixas Ultimate"],["sk","🌳 Habilidades"],["col","📖 Coleção Ultimate"]];
   let body="";
   if(x.etab==="box"){
-    body=`<p class="dsc">Cada <b>5 renascimentos</b> libera uma Caixa Ultimate nova: mais cara e com raridades melhores. Elas só aceitam 💎 Diamantes e guardam as vacas acima da Única.</p><div class="ugrid">`+ULTB.map(b=>{
+    body=`<p class="dsc">A 1ª Caixa Ultimate abre com <b>5 renascimentos</b> e, a cada <b>5 renascimentos</b>, libera uma nova: mais cara e com raridades melhores. Elas só aceitam 💎 Diamantes e guardam as vacas acima da Única.</p><div class="ugrid">`+ULTB.map(b=>{
       const lock=state.rb<b.rb,odds=ultOdds(b.k),pt=ultPity(b.k),pc=x.pity["u"+b.k]||0,can=!lock&&x.dia>=b.price&&!full();
       return `<article class="ubox ${lock?"lock":""}" style="--uc:${UR[Math.min(6,b.k+1)][1]}"><div class="ue">${lock?"🔒":b.e}</div><h3>${b.n}</h3>
       <div class="chips">${odds.map((p,j)=>p>0?`<span class="badge u${7+j} bigchip">${UR[j][0]} <b>${fmt(Math.round(p*100)/100)}%</b></span>`:"").join("")}</div>
@@ -176,7 +176,7 @@ function renderEtapas(){const x=initX(),el=$("#etapasv");
       <div class="price dprice">💎 ${fmt(b.price)}</div>
       ${lock?`<p class="dsc sm">Desbloqueia com <b>${b.rb}</b> renascimentos (você tem ${state.rb})</p>`:""}
       <button class="primary" data-x="ult" data-k="${b.k}" ${can||state.dev.free&&!lock&&!full()?"":"disabled"}>${full()?"Fazenda cheia":x.dia<b.price&&!lock?"Faltam 💎 "+fmt(b.price-x.dia):"Abrir caixa"}</button></article>`}).join("")+`</div>
-      <p class="dsc sm">Onde ganhar 💎: <b>Marcos</b> (difíceis), <b>Passe</b>, <b>Bônus diário</b> (7 dias seguidos), troféus do ranking, exposição e chefe global.</p>`}
+      <p class="dsc sm">Onde ganhar 💎: <b>renascer (+100)</b>, <b>níveis</b> e <b>conquistas</b>, <b>Marcos</b>, <b>Passe</b>, <b>Bônus diário</b>, troféus, exposição, chefe global e o <b>Câmbio</b> da Loja. Seus diamantes não se perdem ao renascer.</p>`}
   else if(x.etab==="sk"){
     body=`<p class="dsc">Você ganha <b>1 ponto</b> a cada renascimento. Os pontos valem para sempre. <b>Pontos livres: ${VB.skFree()}</b> / ${state.rb} <button class="secondary" data-x="skreset">↺ Redistribuir</button></p><div class="skgrid">`+SK.map(([id,e,n,d])=>{const l=x.sk[id]||0,nx=l+1,cost=nx<=SKMAX?skCost(nx):0;
       return `<div class="sk ${l?"on":""}"><div class="ske">${e}</div><div><b>${n}</b><br><small>${l?d(l):"Ainda não aprendida"}</small><div class="skpips">${Array.from({length:SKMAX},(_,i)=>`<i class="${i<l?"f":""}"></i>`).join("")}</div></div>
@@ -207,7 +207,7 @@ VB.decorHome=function(){const x=state.x,t=Object.entries(x.tix).filter(([id,n])=
 
 /* ---------- Marcos: bem mais difíceis e dão 💎 ---------- */
 const LADH={};MK.forEach(m=>{LADH[m[0]]=LAD[m[0]].map((g,t)=>Math.ceil(g*(4+.4*t)))});
-const mrew=(m,t)=>Math.round(mkRew(m,t)*(4+.4*t)),marcoDia=t=>(t+1)%6===0?1+Math.floor((t+1)/18):0;
+const mrew=(m,t)=>Math.round(mkRew(m,t)*(4+.4*t)),marcoDia=t=>(t+1)%4===0?1+Math.floor((t+1)/24):0;
 function marcosHTML(){return `<p class="dsc">Marcos são missões permanentes <b>muito difíceis</b>. Algumas etapas pagam 🪙 e, de vez em quando, 💎 <b>(poucos!)</b>. Ao resgatar, o contador zera e a próxima etapa fica mais difícil.</p>`+MK.map(m=>{const k=m[0],lad=LADH[k],t=state.mt[k]||0;
   if(t>=lad.length)return `<div class="fuse locked"><span>✅ <b>${m[1]} ${m[2]}</b> · todas concluídas</span></div>`;
   const g=lad[t],p=Math.min(g,ladProg(k)),d=marcoDia(t);
@@ -230,7 +230,8 @@ renderMore=function(){if(moreTab==="perf")moreTab="mis";_rm();const root=$("#mor
 const _rb=rebirth;
 rebirth=function(){const before=state.rb,keep=state.x;_rb();
   if(state.rb>before){state.x=keep;state.x.farm={vet:0,sick:{},dairy:{q:[],st:{}},decor:keep.farm.decor,shownAt:0};state.x.last=null;initX();
-    if(state.rb===1)toast("🌌 Nova aba liberada: Etapas! Use 💎 nas Caixas Ultimate.");else if(ULTB.some(b=>b.rb===state.rb))toast("🌌 Nova Caixa Ultimate liberada!");
+    state.x.dia+=100;toast("💎 +100 diamantes pelo renascimento!");
+    if(state.rb===1)toast("🌌 Etapas liberada! A 1ª Caixa Ultimate abre com 5 renascimentos.");else if(ULTB.some(b=>b.rb===state.rb))toast("🌌 Nova Caixa Ultimate liberada!");
     toast(`🌳 +1 ponto de habilidade (Etapas)`);save();render()}};
 
 /* ---------- ticker: estatísticas, XP, histórico ---------- */

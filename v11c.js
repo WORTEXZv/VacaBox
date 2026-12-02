@@ -300,7 +300,7 @@ let npAsked=false;VB.tickers.push(()=>{if(npAsked||$("#boot")||!("Notification"i
   const touch=matchMedia("(pointer:coarse)").matches||innerWidth<820;if(touch&&!seen&&Notification.permission==="default"&&st("earned")>0)setTimeout(()=>$("#npm").classList.remove("hidden"),6000)});
 
 /* ===================== NOVIDADES v11 ===================== */
-const N11=["📱 <b>v11.5 · Celular:</b> a tela agora vem 18% menor para caber tudo (ajuste em Perfil → Config → Tamanho da tela), Fazenda reorganizada e sala de ordenha grande e recolhível.","🎨 <b>Perfil renovado:</b> categorias fáceis de achar (foto, moldura, banner, cor, animação, título, status, efeitos…), botão 🎲 surpresa, nível do Fazendeiro e troca do nome da fazenda ali mesmo.",
+const N11=["👷 <b>Equipe da Fazenda:</b> agora são 5 trabalhadores (Ordenhador, Vendedor, Alimentador, Tratador e Limpador). Cada nível da equipe contrata 1, cada um tem nível e configurações próprias (Loja → Trabalhador).","💎 <b>Diamantes mais fáceis:</b> renascer dá 💎100 (e você nunca os perde), níveis, conquistas, bônus, missões do passe e Câmbio na Loja. A 1ª Caixa Ultimate abre com 5 renascimentos.","📱 <b>v11.5 · Celular:</b> a tela agora vem 18% menor para caber tudo (ajuste em Perfil → Config → Tamanho da tela), Fazenda reorganizada e sala de ordenha grande e recolhível.","🎨 <b>Perfil renovado:</b> categorias fáceis de achar (foto, moldura, banner, cor, animação, título, status, efeitos…), botão 🎲 surpresa, nível do Fazendeiro e troca do nome da fazenda ali mesmo.",
 "🤝 <b>Social:</b> código de amigo com 6 números, <b>Trocas</b> agora dentro do perfil e cooperativas com código e convites para amigos.",
 "🎟️ <b>Passe:</b> 90 níveis, 14 dias, trilha na horizontal, nome Passe Básico e XP só das missões diárias e semanais do próprio passe.",
 "🧪 <b>Loja:</b> poções de XP, leite, sorte, ouro, tempo, vacina e mais.",
@@ -308,7 +308,7 @@ const N11=["📱 <b>v11.5 · Celular:</b> a tela agora vem 18% menor para caber 
 "🏡 <b>Fazenda:</b> clima com previsão, objetos arrastáveis, mais de 60 decorações (inclusive de eventos), veterinário com doenças e vacinas, vacas de eventos com acessórios temáticos e modo desempenho para celular.",
 "🎯 <b>Missões</b> ganhou página própria, o <b>Bônus</b> aparece ao abrir o jogo no dia, e Exposição, Chefe, Ranking e Troféus foram refeitos.",
 "🔔 Avisos à direita com botão ✕ e notificações só do que importa."];
-window.showNews=function(){$("#newsTitle").textContent="🎉 Novidades da versão 11.5";$("#newsList").innerHTML=N11.map(x=>`<li>${x}</li>`).join("");$("#news").classList.remove("hidden")};
-window.closeNews=function(){$("#news").classList.add("hidden");try{localStorage.setItem("vb_news",NEWS_V);localStorage.setItem("vb_news10","1");localStorage.setItem("vb_news11","1");localStorage.setItem("vb_news115","1")}catch(e){}};
-try{if(localStorage.getItem("vb_news115")!=="1"&&state.seen.length>0)setTimeout(showNews,1500)}catch(e){}
+window.showNews=function(){$("#newsTitle").textContent="🎉 Novidades da versão 12";$("#newsList").innerHTML=N11.map(x=>`<li>${x}</li>`).join("");$("#news").classList.remove("hidden")};
+window.closeNews=function(){$("#news").classList.add("hidden");try{localStorage.setItem("vb_news",NEWS_V);localStorage.setItem("vb_news10","1");localStorage.setItem("vb_news11","1");localStorage.setItem("vb_news115","1");localStorage.setItem("vb_news12","1")}catch(e){}};
+try{if(localStorage.getItem("vb_news12")!=="1"&&state.seen.length>0)setTimeout(showNews,1500)}catch(e){}
 })();

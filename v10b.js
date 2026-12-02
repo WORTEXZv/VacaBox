@@ -39,6 +39,7 @@ const PRD=[["queijo","🧀","Queijo",40,600,1.8],["manteiga","🧈","Manteiga",2
 const dai=()=>X().farm.dairy,dlvl=()=>dai().lvl||0,dslots=()=>1+dlvl(),dval=p=>RR(p[3]*2.6*p[5]*(1+.05*dlvl())*(1+.06*VB.sk("laticinio"))*(1+state.rb*.05));
 VB.act.dstart=b=>{const p=PRD.find(x=>x[0]===b.dataset.id),d=dai();if(d.q.length>=dslots())return toast("Todas as máquinas estão ocupadas.");if(state.milk<p[3])return toast(`Precisa de ${p[3]} L de leite no tanque.`);
   state.milk-=p[3];d.q.push({p:p[0],end:Date.now()+p[4]*1000/(1+.12*dlvl())});S("dairyMade");VB.sfx("pop");save();render()};
+VB.dairySell=()=>{const d=dai();let g=0;for(const [id,n] of Object.entries(d.st)){const p=PRD.find(x=>x[0]===id);if(p&&n>0){g+=n*dval(p)}}if(!g)return 0;d.st={};earn(g);S("dairySold");return g};
 VB.act.dsell=()=>{const d=dai();let g=0;for(const [id,n] of Object.entries(d.st)){const p=PRD.find(x=>x[0]===id);if(p&&n>0){g+=n*dval(p)}}if(!g)return;d.st={};earn(g);S("dairySold");VB.sfx("claim");toast(`🧀 Vendeu laticínios: +🪙${fmt(g)}`);save();render()};
 VB.act.dup=()=>{const d=dai(),l=dlvl(),c=8000*Math.pow(3,l);if(l>=5)return;if(state.coins<c)return toast("Moedas insuficientes.");state.coins-=c;d.lvl=l+1;VB.sfx("good");save();render()};
 VB.tickers.push(()=>{const d=dai(),now=Date.now();let ch=0;d.q=d.q.filter(j=>{if(j.end<=now){d.st[j.p]=(d.st[j.p]||0)+1;ch++;return false}return true});
@@ -84,7 +85,7 @@ renderComp=function(){_rcm();const c=$("#comp"),t=c&&c.querySelector(".ctabs");i
   t.insertAdjacentHTML("afterend",setsHTML())};
 
 /* ---------- bônus diário: sequência + roleta ---------- */
-const STREAK=[[1,0,0],[2,0,0],[3,"campo",0],[4,0,0],[5,"celeiro",0],[6,0,0],[7,"prata",2]];
+const STREAK=[[1,0,0],[2,0,0],[3,"campo",1],[4,0,0],[5,"celeiro",1],[6,0,0],[7,"prata",3]];
 const canLogin=()=>X().login.last!==VB.dayKey();
 VB.act.lclaim=()=>{const l=X().login;if(!canLogin())return;const y=new Date(Date.now()-864e5),was=l.last===VB.dayKey(+y);l.streak=was?(l.streak%7)+1:1;l.last=VB.dayKey();
   const [d,box,dia]=STREAK[l.streak-1],coin=RR(Math.min(4,Math.max(1,Math.sqrt(st("earned")/50000)))*60*d);earn(coin);if(box)X().tix[box]=(X().tix[box]||0)+1;if(dia)VB.addDia(dia,true);VB.xp(20);
@@ -99,7 +100,7 @@ VB.act.spin=async()=>{const l=X().login;if(l.spin===VB.dayKey()||spinning)return
 VB.moreTabs=[["x_bonus","🎁 Bônus"]];VB.moreBody={};
 VB.moreBody.x_bonus=()=>{const l=X().login,ok=canLogin(),y=l.last===VB.dayKey(Date.now()-864e5),cur=ok?(y?l.streak%7:0):l.streak%7||(l.streak?7:0);
   return `<div class="panel"><h3>🎁 Bônus de login (${l.streak} dia${l.streak===1?"":"s"} seguidos)</h3><div class="streak">${STREAK.map(([d,box,dia],i)=>`<div class="sday ${i<cur?"got":i===cur&&ok?"now":""}"><b>Dia ${d}</b><span>${dia?"💎":box?"🎟️":"🪙"}</span></div>`).join("")}</div>
-  <button class="primary big" data-x="lclaim" ${ok?"":"disabled"}>${ok?"Resgatar bônus de hoje":"✅ Volte amanhã"}</button><p class="dsc sm">Faltou um dia? A sequência recomeça. O dia 7 dá 💎 e uma caixa Prateada.</p></div>
+  <button class="primary big" data-x="lclaim" ${ok?"":"disabled"}>${ok?"Resgatar bônus de hoje":"✅ Volte amanhã"}</button><p class="dsc sm">Faltou um dia? A sequência recomeça. Os dias 3, 5 e 7 dão 💎 (o dia 7 também dá uma caixa Prateada).</p></div>
   <div class="panel"><h3>🎰 Roleta diária</h3><div class="spinbox" id="spinbox">${l.spin===VB.dayKey()?"✅":"🎰"}</div><button class="primary big" data-x="spin" ${l.spin===VB.dayKey()?"disabled":""}>${l.spin===VB.dayKey()?"Volte amanhã":"Girar!"}</button></div>`};
 
 /* ---------- sons (WebAudio) e animação de raridades ---------- */

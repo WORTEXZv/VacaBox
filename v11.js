@@ -35,7 +35,7 @@ const xpFor=l=>(l-1)*(l-1)*60,lvOf=xp=>Math.floor(Math.sqrt(xp/60))+1;
 const buffOn=id=>(X().buf[id]||0)>now();VB.buffOn=buffOn;
 VB.lvl=()=>{const xp=X().lv.xp,l=lvOf(xp),cur=xp-xpFor(l),need=xpFor(l+1)-xpFor(l);return{l,cur,need,xp}};
 VB.addPXP=n=>{if(!(n>0))return;const x=X(),before=lvOf(x.lv.xp);x.lv.xp+=n*(buffOn("xp")?2:1);const a=lvOf(x.lv.xp);
-  for(let l=before+1;l<=a;l++){toast(`⭐ Nível ${l} do Fazendeiro!`);VB.sfx("claim");if(l%5===0)earn(RR(120*l*clamp(Math.sqrt(st("earned")/200000),1,3)));if(l%10===0)VB.addDia(1,true)}};
+  for(let l=before+1;l<=a;l++){toast(`⭐ Nível ${l} do Fazendeiro!`);VB.sfx("claim");if(l%5===0)earn(RR(120*l*clamp(Math.sqrt(st("earned")/200000),1,3)));if(l%2===0)VB.addDia(l%10===0?5:1,true)}};
 VB.mods.push(()=>1+Math.min(.25,.005*(VB.lvl().l-1)));
 VB.deltas.push(d=>VB.addPXP(d.milkings+d.boxes*4+d.auctions*6+d.milkL*.02));
 
@@ -71,13 +71,14 @@ function potHTML(){const x=X();
   <div class="sgrid">${POT.map(p=>`<div class="item potc"><div class="ie">${p.e}</div><h3>${p.n}</h3><p class="dsc">${p.d}</p><p class="dsc sm">Você tem: <b>${x.pot[p.id]||0}</b></p>
   <div class="row"><button class="primary" data-x="potbuy" data-id="${p.id}">${p.dia?"💎 "+p.dia:"🪙 "+fmt(pp(p.c))}</button><button class="secondary" data-x="potuse" data-id="${p.id}" ${(x.pot[p.id]||0)>0?"":"disabled"}>Usar</button></div></div>`).join("")}</div></section>`}
 const _rs=renderShop;let shopTab="food";
-const SHT=[["food","🌾 Alimentos"],["pot","🧪 Poções"],["up","🏗️ Melhorias"],["bull","🐂 Touros"],["reb","♻️ Renascimento"],["work","👷 Trabalhador"]];
+const SHT=[["food","🌾 Alimentos"],["pot","🧪 Poções"],["dia","💎 Diamantes"],["up","🏗️ Melhorias"],["bull","🐂 Touros"],["reb","♻️ Renascimento"],["work","👷 Trabalhador"]];
 const SHM={"Comidas":"food","Esterco":"dung","Melhorias":"up","Trabalhador":"work","Touros":"bull","Renascimento":"reb"};
 renderShop=function(){_rs();const sh=$("#shop"),h=sh.querySelector("h1");if(!h)return;
   [...sh.querySelectorAll(":scope > section.shop-sec")].forEach(sec=>{const t=(sec.querySelector("h2")||{}).textContent||"",k=Object.keys(SHM).find(w=>t.includes(w)),key=k?SHM[k]:"";if(key==="dung"||key!==shopTab)sec.remove()});
   if(shopTab==="pot")sh.insertAdjacentHTML("beforeend",potHTML());
+  if(shopTab==="dia"&&VB.diaHTML)sh.insertAdjacentHTML("beforeend",VB.diaHTML());
   h.insertAdjacentHTML("afterend",`<div class="tabs">${SHT.map(([k,l])=>`<button class="secondary ${shopTab===k?"on":""}" data-x="stab" data-t="${k}">${l}</button>`).join("")}</div>`)};
-VB.act.stab=b=>{shopTab=b.dataset.t;render()};
+VB.act.stab=b=>{shopTab=b.dataset.t;render()};VB.shopTab=()=>shopTab;VB.setShopTab=t=>{shopTab=t};
 
 /* ---------- caixas: garantia, vender/manter e abertura automática ---------- */
 function pityInfo(box){const p=box.p||EXP;let r=-1;for(let i=p.length-1;i>=0;i--)if(p[i]>=.5){r=i;break}if(r<0)for(let i=p.length-1;i>=0;i--)if(p[i]>0){r=i;break}
@@ -173,8 +174,8 @@ function ensurePM(){const x=X(),pm=x.pm,d=VB.dayKey(),w=weekIdx();
   return pm}
 const pmprog=(m,base)=>Math.max(0,(curS()[m.k]||0)-(base[m.k]||0));
 const mtxt=m=>PM.find(p=>p[0]===m.k)[1].replace("{g}",fmt(m.g));
-VB.act.pmc=b=>{const pm=ensurePM(),w=b.dataset.w==="1",l=w?pm.wlist:pm.list,m=l[+b.dataset.i];if(!m||m.done||pmprog(m,w?pm.wbase:pm.base)<m.g)return;m.done=1;VB.passXp(m.xp);VB.sfx("claim");
-  if(!w&&pm.list.every(q=>q.done)&&!pm.bonus){pm.bonus=1;VB.passXp(20);toast("🎉 Todas as missões do dia! +20 XP bônus")}save();render()};
+VB.act.pmc=b=>{const pm=ensurePM(),w=b.dataset.w==="1",l=w?pm.wlist:pm.list,m=l[+b.dataset.i];if(!m||m.done||pmprog(m,w?pm.wbase:pm.base)<m.g)return;m.done=1;VB.passXp(m.xp);VB.sfx("claim");if(w){VB.addDia(2,true);toast("💎 +2 pela missão semanal!")}
+  if(!w&&pm.list.every(q=>q.done)&&!pm.bonus){pm.bonus=1;VB.passXp(20);VB.addDia(2,true);toast("🎉 Missões do dia completas! +20 XP e 💎 2")}save();render()};
 const mRow=(m,i,w,base)=>{const p=Math.min(m.g,pmprog(m,base)),ok=p>=m.g;return `<div class="pmrow ${m.done?"dn":""}"><div class="pmt"><b>${H(mtxt(m))}</b><div class="bar lv"><i style="width:${p/m.g*100}%"></i></div><small>${fmt(p)} / ${fmt(m.g)}</small></div>
   ${m.done?`<span class="pmd">✅</span>`:`<button class="${ok?"primary":"secondary"}" data-x="pmc" data-i="${i}" data-w="${w?1:0}" ${ok?"":"disabled"}>+${m.xp} XP</button>`}</div>`};
 const leftTxt=ms=>clockD(ms);
